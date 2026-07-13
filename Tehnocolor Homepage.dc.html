@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Manrope', system-ui, sans-serif; color: #1B1D20; background: #F7F5F1; -webkit-font-smoothing: antialiased; }
+  a { color: #D71920; text-decoration: none; }
+  a:hover { color: #a5131a; }
+  ::selection { background: #D71920; color: #fff; }
+  @keyframes tcFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</helmet>
+
+<div style="max-width:100%; overflow-x:hidden;">
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div style="background:#1B1D20; color:#F7F5F1; font-size:13px; font-weight:500; letter-spacing:.01em;">
+    <div style="max-width:1280px; margin:0 auto; padding:9px 24px; display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; justify-content:space-between;">
+      <span style="display:inline-flex; align-items:center; gap:9px;"><span style="width:7px;height:7px;border-radius:50%;background:#D71920;display:inline-block;"></span>Companie românească de familie, cu distribuție națională — din 1993.</span>
+      <span style="display:inline-flex; align-items:center; gap:20px; color:#AEB3B8;">
+        <a href="tel:0351807072" style="color:#AEB3B8; font-weight:600;">0351.807.072</a>
+        <a href="mailto:online@tehnocolor.ro" style="color:#AEB3B8; font-weight:600;">online@tehnocolor.ro</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header style="position:sticky; top:0; z-index:50; background:rgba(247,245,241,.92); backdrop-filter:blur(10px); border-bottom:1px solid #E9E9E7;">
+    <div style="max-width:1280px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:24px;">
+      <a href="#top" style="display:flex; align-items:center; gap:12px; color:inherit;">
+        <span style="position:relative; width:42px; height:42px; display:grid; place-items:center;">
+          <span style="position:absolute; inset:0; border-radius:50%; background:#D71920; transform:rotate(-18deg); border-radius:50% 50% 50% 50%/60% 60% 40% 40%;"></span>
+          <span style="position:relative; color:#fff; font-weight:800; font-size:20px;">T</span>
+        </span>
+        <span style="display:flex; flex-direction:column; line-height:1;">
+          <span style="font-weight:800; font-size:20px; letter-spacing:-.02em;">Tehnocolor</span>
+          <span style="font-size:10px; font-weight:600; letter-spacing:.18em; color:#AEB3B8; text-transform:uppercase; margin-top:3px;">Distribuție non-food</span>
+        </span>
+      </a>
+
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex; align-items:center; gap:4px; margin-left:12px;">
+          <a href="#top" style="color:#1B1D20; font-weight:600; font-size:15px; padding:8px 12px; border-radius:8px;">Acasă</a>
+          <a href="#produse" style="color:#34383D; font-weight:600; font-size:15px; padding:8px 12px; border-radius:8px;">Produse</a>
+          <a href="#marci" style="color:#34383D; font-weight:600; font-size:15px; padding:8px 12px; border-radius:8px;">Mărci proprii</a>
+          <a href="#compania" style="color:#34383D; font-weight:600; font-size:15px; padding:8px 12px; border-radius:8px;">Compania</a>
+          <a href="#noutati" style="color:#34383D; font-weight:600; font-size:15px; padding:8px 12px; border-radius:8px;">Noutăți</a>
+          <a href="#cariere" style="color:#34383D; font-weight:600; font-size:15px; padding:8px 12px; border-radius:8px;">Cariere</a>
+          <a href="#contact" style="color:#34383D; font-weight:600; font-size:15px; padding:8px 12px; border-radius:8px;">Contact</a>
+        </nav>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:10px;">
+          <a href="#contact" style="color:#1B1D20; font-weight:700; font-size:14px; padding:11px 16px; border-radius:10px; border:1.5px solid #d7d5d0;">Solicită o ofertă</a>
+          <a href="https://www.b2b.tehnocolor.ro/" target="_blank" rel="noopener" style="color:#fff; background:#D71920; font-weight:700; font-size:14px; padding:12px 18px; border-radius:10px; box-shadow:0 6px 18px rgba(215,25,32,.28);">Platforma B2B →</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-left:auto; display:flex; align-items:center; gap:10px;">
+          <a href="https://www.b2b.tehnocolor.ro/" target="_blank" rel="noopener" style="color:#fff; background:#D71920; font-weight:700; font-size:13px; padding:10px 14px; border-radius:9px;">B2B</a>
+          <button onClick="{{ toggleMenu }}" aria-label="Deschide meniul" style="width:44px; height:44px; display:grid; place-items:center; background:#1B1D20; border:none; border-radius:10px; cursor:pointer;">
+            <span style="display:block; width:20px; height:2px; background:#fff; box-shadow:0 -6px 0 #fff, 0 6px 0 #fff;"></span>
+          </button>
+        </div>
+      </sc-if>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:60;">
+      <div onClick="{{ closeMenu }}" style="position:absolute; inset:0; background:rgba(27,29,32,.55);"></div>
+      <nav style="position:absolute; top:0; right:0; height:100%; width:min(84vw,340px); background:#F7F5F1; box-shadow:-20px 0 60px rgba(0,0,0,.25); padding:22px; display:flex; flex-direction:column; gap:4px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="font-weight:800; font-size:18px;">Meniu</span>
+          <button onClick="{{ closeMenu }}" aria-label="Închide meniul" style="width:40px;height:40px;border:none;background:#E9E9E7;border-radius:9px;font-size:20px;cursor:pointer;">✕</button>
+        </div>
+        <a onClick="{{ closeMenu }}" href="#top" style="color:#1B1D20; font-weight:700; font-size:17px; padding:13px 8px; border-bottom:1px solid #E9E9E7;">Acasă</a>
+        <a onClick="{{ closeMenu }}" href="#produse" style="color:#1B1D20; font-weight:700; font-size:17px; padding:13px 8px; border-bottom:1px solid #E9E9E7;">Produse</a>
+        <a onClick="{{ closeMenu }}" href="#marci" style="color:#1B1D20; font-weight:700; font-size:17px; padding:13px 8px; border-bottom:1px solid #E9E9E7;">Mărci proprii</a>
+        <a onClick="{{ closeMenu }}" href="#compania" style="color:#1B1D20; font-weight:700; font-size:17px; padding:13px 8px; border-bottom:1px solid #E9E9E7;">Compania</a>
+        <a onClick="{{ closeMenu }}" href="#noutati" style="color:#1B1D20; font-weight:700; font-size:17px; padding:13px 8px; border-bottom:1px solid #E9E9E7;">Noutăți</a>
+        <a onClick="{{ closeMenu }}" href="#cariere" style="color:#1B1D20; font-weight:700; font-size:17px; padding:13px 8px; border-bottom:1px solid #E9E9E7;">Cariere</a>
+        <a onClick="{{ closeMenu }}" href="#contact" style="color:#1B1D20; font-weight:700; font-size:17px; padding:13px 8px; border-bottom:1px solid #E9E9E7;">Contact</a>
+        <a href="https://www.b2b.tehnocolor.ro/" target="_blank" rel="noopener" style="margin-top:16px; text-align:center; color:#fff; background:#D71920; font-weight:700; padding:14px; border-radius:11px;">Platforma B2B →</a>
+        <a onClick="{{ closeMenu }}" href="#contact" style="margin-top:8px; text-align:center; color:#1B1D20; font-weight:700; padding:14px; border-radius:11px; border:1.5px solid #d7d5d0;">Solicită o ofertă</a>
+      </nav>
+    </div>
+  </sc-if>
+
+  <a id="top"></a>
+
+  <!-- HERO -->
+  <section style="max-width:1280px; margin:0 auto; padding:clamp(40px,6vw,84px) 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:clamp(32px,4vw,56px); align-items:center;">
+    <div style="animation:tcFade .6s ease both;">
+      <span style="display:inline-flex; align-items:center; gap:9px; background:#fff; border:1px solid #E9E9E7; color:#34383D; font-weight:700; font-size:13px; padding:7px 14px; border-radius:100px;"><span style="width:7px;height:7px;border-radius:50%;background:#D71920;"></span>Din 1993 · 100% capital românesc</span>
+      <h1 style="font-size:clamp(38px,5.4vw,68px); line-height:1.02; letter-spacing:-.03em; font-weight:800; margin:22px 0 0;">Produse esențiale.<br>Logistică eficientă.<br><span style="color:#D71920;">Prețuri corecte.</span></h1>
+      <p style="font-size:clamp(17px,1.4vw,20px); line-height:1.55; color:#34383D; max-width:520px; margin:22px 0 0;">Din 1993, importăm și distribuim produse non-food pentru retaileri, distribuitori și profesioniști din România.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:30px;">
+        <a href="#produse" style="color:#fff; background:#D71920; font-weight:700; font-size:16px; padding:15px 24px; border-radius:12px; box-shadow:0 10px 26px rgba(215,25,32,.28);">Descoperă produsele</a>
+        <a href="https://www.b2b.tehnocolor.ro/" target="_blank" rel="noopener" style="color:#1B1D20; background:#fff; border:1.5px solid #d7d5d0; font-weight:700; font-size:16px; padding:15px 24px; border-radius:12px;">Accesează platforma B2B</a>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; margin-top:26px; color:#34383D; font-weight:600; font-size:14px;">
+        <span style="width:34px;height:34px;border-radius:9px;background:#1B1D20;display:grid;place-items:center;color:#fff;font-weight:800;">✓</span>
+        Companie românească de familie, cu distribuție națională.
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div style="position:relative; border-radius:20px; overflow:hidden; aspect-ratio:4/3; background:#E4E3DF; border:1px solid #E9E9E7;">
+        <img src="uploads/ab0fd67b-5e80-4508-a230-f6fd2150e44f.png" alt="Depozit și flotă Tehnocolor — pregătirea comenzilor" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+        <span style="position:absolute; left:0; bottom:0; width:66%; max-width:340px; background:linear-gradient(90deg,#D71920,rgba(215,25,32,.92)); color:#fff; font-weight:800; font-size:clamp(15px,1.5vw,20px); line-height:1.15; padding:16px 20px; border-radius:0 16px 0 0;">De la comandă la livrare, un singur partener.</span>
+      </div>
+      <div style="position:absolute; top:-16px; right:-8px; background:#1B1D20; color:#fff; padding:16px 20px; border-radius:14px; box-shadow:0 14px 34px rgba(0,0,0,.22);">
+        <div style="font-size:30px; font-weight:800; line-height:1;">30<span style="color:#D71920;">+</span></div>
+        <div style="font-size:12px; color:#AEB3B8; font-weight:600; margin-top:4px;">ani de experiență</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="background:#1B1D20; color:#F7F5F1;">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(34px,4vw,52px) 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:18px;">
+      <div style="padding:8px 0;"><div style="font-size:clamp(30px,3.6vw,44px); font-weight:800; letter-spacing:-.02em;">1993</div><div style="color:#AEB3B8; font-weight:600; font-size:14px; margin-top:4px;">Anul fondării, la Craiova</div></div>
+      <div style="padding:8px 0; border-left:1px solid #34383D; padding-left:22px;"><div style="font-size:clamp(30px,3.6vw,44px); font-weight:800; letter-spacing:-.02em;">30<span style="color:#D71920;">+</span></div><div style="color:#AEB3B8; font-weight:600; font-size:14px; margin-top:4px;">Ani de experiență</div></div>
+      <div style="padding:8px 0; border-left:1px solid #34383D; padding-left:22px;"><div style="font-size:clamp(30px,3.6vw,44px); font-weight:800; letter-spacing:-.02em;">6</div><div style="color:#AEB3B8; font-weight:600; font-size:14px; margin-top:4px;">Mărci proprii în portofoliu</div></div>
+      <div style="padding:8px 0; border-left:1px solid #34383D; padding-left:22px;"><div style="font-size:clamp(30px,3.6vw,44px); font-weight:800; letter-spacing:-.02em;">100%</div><div style="color:#AEB3B8; font-weight:600; font-size:14px; margin-top:4px;">Capital românesc</div></div>
+      <div style="padding:8px 0; border-left:1px solid #34383D; padding-left:22px;"><div style="font-size:clamp(30px,3.6vw,44px); font-weight:800; letter-spacing:-.02em;">Național</div><div style="color:#AEB3B8; font-weight:600; font-size:14px; margin-top:4px;">Acoperire în distribuție</div></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="produse" style="max-width:1280px; margin:0 auto; padding:clamp(48px,6vw,88px) 24px;">
+    <div style="display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:16px; margin-bottom:34px;">
+      <div style="max-width:640px;">
+        <span style="font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D71920;">Produse</span>
+        <h2 style="font-size:clamp(28px,3.4vw,44px); line-height:1.08; letter-spacing:-.02em; font-weight:800; margin:12px 0 0;">Portofoliu extins de produse nealimentare</h2>
+        <p style="font-size:17px; line-height:1.55; color:#34383D; margin:14px 0 0;">Pentru uz casnic și profesional — de la curățenie și menaj, la papetărie și articole sezoniere.</p>
+      </div>
+      <a href="#produse" style="color:#1B1D20; font-weight:700; border:1.5px solid #d7d5d0; padding:12px 18px; border-radius:10px; white-space:nowrap;">Toate categoriile →</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px;">
+      <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="6">
+        <a href="#produse" style="display:block; background:#fff; border:1px solid #E9E9E7; border-radius:16px; overflow:hidden; color:inherit; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;" style-hover="transform:translateY(-4px); box-shadow:0 16px 34px rgba(27,29,32,.10); border-color:#d7d5d0;">
+          <div style="position:relative; aspect-ratio:16/10; overflow:hidden; background:repeating-linear-gradient(135deg,#E4E3DF,#E4E3DF 12px,#EDEBE7 12px,#EDEBE7 24px); display:grid; place-items:center;">
+            <sc-if value="{{ cat.src }}" hint-placeholder-val=""><img src="{{ cat.src }}" alt="{{ cat.title }}" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></sc-if>
+            <sc-if value="{{ cat.img }}" hint-placeholder-val="{{ true }}"><span style="font-family:ui-monospace,monospace; font-size:12px; color:#7d8288; background:#F7F5F1; padding:6px 10px; border-radius:7px; border:1px solid #E9E9E7;">{{ cat.img }}</span></sc-if>
+            <span style="position:absolute; top:12px; left:12px; background:#1B1D20; color:#fff; font-size:12px; font-weight:700; padding:5px 10px; border-radius:7px;">{{ cat.tag }}</span>
+          </div>
+          <div style="padding:20px;">
+            <h3 style="font-size:19px; font-weight:800; letter-spacing:-.01em; margin:0;">{{ cat.title }}</h3>
+            <p style="font-size:14px; line-height:1.5; color:#34383D; margin:9px 0 0;">{{ cat.desc }}</p>
+            <span style="display:inline-flex; align-items:center; gap:6px; color:#D71920; font-weight:700; font-size:14px; margin-top:14px;">Vezi categoria →</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- PRIVATE-LABEL BRANDS -->
+  <section id="marci" style="background:#EDEBE7;">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(48px,6vw,88px) 24px;">
+      <div style="max-width:680px; margin-bottom:34px;">
+        <span style="font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D71920;">Mărci proprii</span>
+        <h2 style="font-size:clamp(28px,3.4vw,44px); line-height:1.08; letter-spacing:-.02em; font-weight:800; margin:12px 0 0;">Mărcile proprii sunt parte din ADN-ul nostru.</h2>
+        <p style="font-size:17px; line-height:1.55; color:#34383D; margin:14px 0 0;">Șase mărci proprii fac parte din portofoliul Tehnocolor. Trei dintre ele au deja identitate și prezență proprie.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;">
+        <sc-for list="{{ brands }}" as="b" hint-placeholder-count="3">
+          <a href="{{ b.url }}" target="_blank" rel="noopener" style="display:flex; flex-direction:column; background:#fff; border:1px solid #E9E9E7; border-radius:16px; overflow:hidden; color:inherit;" style-hover="box-shadow:0 16px 34px rgba(27,29,32,.10);">
+            <div style="height:118px; display:grid; place-items:center; background:{{ b.bg }};">
+              <span style="font-weight:800; font-size:30px; letter-spacing:-.02em; color:{{ b.fg }};">{{ b.name }}</span>
+            </div>
+            <div style="padding:20px; flex:1; display:flex; flex-direction:column;">
+              <p style="font-size:15px; line-height:1.5; color:#34383D; margin:0; flex:1;">{{ b.desc }}</p>
+              <span style="display:inline-flex; align-items:center; gap:6px; color:#D71920; font-weight:700; font-size:14px; margin-top:16px;">Vizitează site-ul →</span>
+            </div>
+          </a>
+        </sc-for>
+        <div style="display:flex; flex-direction:column; justify-content:center; background:#1B1D20; color:#F7F5F1; border-radius:16px; padding:26px;">
+          <div style="font-size:40px; font-weight:800; color:#D71920;">6</div>
+          <div style="font-weight:700; font-size:17px; margin-top:6px;">mărci proprii</div>
+          <p style="font-size:14px; color:#AEB3B8; line-height:1.5; margin:10px 0 0;">Dezvoltăm și extindem constant portofoliul de mărci proprii, adaptat nevoilor partenerilor noștri.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY / PROCESS -->
+  <section id="compania" style="max-width:1280px; margin:0 auto; padding:clamp(48px,6vw,88px) 24px;">
+    <div style="max-width:680px; margin-bottom:34px;">
+      <span style="font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D71920;">De ce Tehnocolor</span>
+      <h2 style="font-size:clamp(28px,3.4vw,44px); line-height:1.08; letter-spacing:-.02em; font-weight:800; margin:12px 0 0;">Calitate bună. Prețuri corecte. Zi de zi.</h2>
+      <p style="font-size:17px; line-height:1.55; color:#34383D; margin:14px 0 0;">Livrăm valoare printr-un lanț de aprovizionare eficient și relații de lungă durată — nu prin promisiuni.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px;">
+      <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="6">
+        <div style="background:#fff; border:1px solid #E9E9E7; border-radius:14px; padding:22px;">
+          <div style="width:44px; height:44px; border-radius:11px; background:#F7F5F1; border:1px solid #E9E9E7; display:grid; place-items:center; font-size:20px;">{{ r.icon }}</div>
+          <h3 style="font-size:17px; font-weight:800; margin:16px 0 0;">{{ r.title }}</h3>
+          <p style="font-size:14px; line-height:1.5; color:#34383D; margin:8px 0 0;">{{ r.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- LOGISTICS PROCESS -->
+    <div style="margin-top:36px; background:#1B1D20; color:#F7F5F1; border-radius:20px; padding:clamp(28px,3.4vw,44px); overflow:hidden; position:relative;">
+      <div style="max-width:620px;">
+        <h3 style="font-size:clamp(22px,2.4vw,30px); font-weight:800; letter-spacing:-.02em; margin:0;">Acoperim întregul proces, de la comandă la livrare.</h3>
+        <p style="font-size:16px; color:#AEB3B8; line-height:1.55; margin:12px 0 0;">Pasiunea pentru logistică ne permite să livrăm rapid și constant, cu flotă proprie și parteneri naționali de transport.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:28px;">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="background:#22252a; border:1px solid #34383D; border-radius:13px; padding:20px;">
+            <div style="font-size:13px; font-weight:800; color:#D71920;">0{{ s.n }}</div>
+            <div style="font-size:18px; font-weight:800; margin-top:8px;">{{ s.title }}</div>
+            <div style="font-size:13px; color:#AEB3B8; line-height:1.5; margin-top:6px;">{{ s.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER SEGMENTS -->
+  <section style="background:#EDEBE7;">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(48px,6vw,88px) 24px;">
+      <div style="max-width:680px; margin-bottom:30px;">
+        <span style="font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D71920;">Parteneri</span>
+        <h2 style="font-size:clamp(28px,3.4vw,44px); line-height:1.08; letter-spacing:-.02em; font-weight:800; margin:12px 0 0;">Pentru cine lucrăm</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px;">
+        <sc-for list="{{ segments }}" as="seg" hint-placeholder-count="6">
+          <div style="background:#fff; border:1px solid #E9E9E7; border-radius:13px; padding:20px; display:flex; align-items:center; gap:14px;">
+            <span style="font-size:24px;">{{ seg.icon }}</span>
+            <span style="font-weight:700; font-size:16px;">{{ seg.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section style="max-width:1280px; margin:0 auto; padding:clamp(48px,6vw,88px) 24px;">
+    <div style="max-width:680px; margin-bottom:34px;">
+      <span style="font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D71920;">Povestea noastră</span>
+      <h2 style="font-size:clamp(28px,3.4vw,44px); line-height:1.08; letter-spacing:-.02em; font-weight:800; margin:12px 0 0;">De la comerț local la distribuție națională</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:0;">
+      <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="5">
+        <div style="padding:0 20px 8px 0; position:relative;">
+          <div style="height:3px; background:#E9E9E7; position:relative; margin-bottom:20px;"><span style="position:absolute; left:0; top:-4px; width:11px; height:11px; border-radius:50%; background:#D71920;"></span></div>
+          <div style="font-size:20px; font-weight:800; color:#D71920;">{{ t.year }}</div>
+          <p style="font-size:14px; line-height:1.5; color:#34383D; margin:8px 0 0;">{{ t.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="noutati" style="background:#1B1D20; color:#F7F5F1;">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(48px,6vw,88px) 24px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:16px; margin-bottom:34px;">
+        <div style="max-width:640px;">
+          <span style="font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D71920;">Noutăți</span>
+          <h2 style="font-size:clamp(28px,3.4vw,44px); line-height:1.08; letter-spacing:-.02em; font-weight:800; margin:12px 0 0;">Din activitatea Tehnocolor</h2>
+        </div>
+        <a href="#noutati" style="color:#F7F5F1; font-weight:700; border:1.5px solid #34383D; padding:12px 18px; border-radius:10px; white-space:nowrap;">Toate articolele →</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px;">
+        <sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
+          <a href="{{ n.url }}" target="_blank" rel="noopener" style="display:flex; flex-direction:column; background:#22252a; border:1px solid #34383D; border-radius:16px; overflow:hidden; color:inherit;" style-hover="border-color:#4b5057;">
+            <div style="position:relative; aspect-ratio:16/9; overflow:hidden; background:repeating-linear-gradient(135deg,#2b2e34,#2b2e34 12px,#33373d 12px,#33373d 24px); display:grid; place-items:center;">
+              <img src="{{ n.src }}" alt="{{ n.title }}" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div style="padding:22px; flex:1; display:flex; flex-direction:column;">
+              <div style="font-size:12px; color:#AEB3B8; font-weight:600; display:flex; gap:12px;"><span>{{ n.date }}</span><span>· {{ n.read }}</span></div>
+              <h3 style="font-size:18px; font-weight:800; line-height:1.25; margin:10px 0 0; color:#F7F5F1;">{{ n.title }}</h3>
+              <p style="font-size:14px; color:#AEB3B8; line-height:1.5; margin:9px 0 0; flex:1;">{{ n.excerpt }}</p>
+              <span style="color:#D71920; font-weight:700; font-size:14px; margin-top:14px;">Citește articolul →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS TEASER -->
+  <section id="cariere" style="max-width:1280px; margin:0 auto; padding:clamp(48px,6vw,88px) 24px;">
+    <div style="background:#fff; border:1px solid #E9E9E7; border-radius:20px; padding:clamp(28px,3.6vw,52px); display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:34px; align-items:center;">
+      <div>
+        <span style="font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#D71920;">Cariere</span>
+        <h2 style="font-size:clamp(26px,3.2vw,40px); line-height:1.1; letter-spacing:-.02em; font-weight:800; margin:12px 0 0;">Vrei să faci o diferență în comunitate? Și noi, în fiecare zi.</h2>
+        <p style="font-size:16px; line-height:1.55; color:#34383D; margin:14px 0 0;">Suntem eficienți, prietenoși și implicați. Facem lucrurile în stilul nostru și ne sprijinim unii pe alții.</p>
+        <a href="#cariere" style="display:inline-block; margin-top:24px; color:#fff; background:#D71920; font-weight:700; font-size:16px; padding:14px 22px; border-radius:12px;">Vezi posturile disponibile →</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="3">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; background:#F7F5F1; border:1px solid #E9E9E7; border-radius:12px; padding:16px 18px;">
+            <div>
+              <div style="font-weight:800; font-size:16px;">{{ j.title }}</div>
+              <div style="font-size:13px; color:#7d8288; font-weight:600; margin-top:3px;">{{ j.loc }} · {{ j.type }}</div>
+            </div>
+            <a href="#cariere" style="color:#D71920; font-weight:800; font-size:22px;">→</a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- PNRR -->
+  <section style="max-width:1280px; margin:0 auto; padding:0 24px clamp(48px,6vw,80px);">
+    <div style="border:1px solid #E9E9E7; background:#fff; border-radius:16px; padding:26px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; align-items:center;">
+      <div style="display:flex; align-items:center; gap:18px;">
+        <div style="display:flex; gap:8px;">
+          <span style="width:52px;height:36px;border-radius:5px;background:repeating-linear-gradient(135deg,#E4E3DF,#E4E3DF 6px,#EDEBE7 6px,#EDEBE7 12px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:9px;color:#7d8288;">UE</span>
+          <span style="width:52px;height:36px;border-radius:5px;background:repeating-linear-gradient(135deg,#E4E3DF,#E4E3DF 6px,#EDEBE7 6px,#EDEBE7 12px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:9px;color:#7d8288;">PNRR</span>
+          <span style="width:52px;height:36px;border-radius:5px;background:repeating-linear-gradient(135deg,#E4E3DF,#E4E3DF 6px,#EDEBE7 6px,#EDEBE7 12px);display:grid;place-items:center;font-family:ui-monospace,monospace;font-size:9px;color:#7d8288;">GUV</span>
+        </div>
+        <div>
+          <div style="font-weight:800; font-size:17px;">Proiecte și finanțări</div>
+          <div style="font-size:13px; color:#7d8288; font-weight:600;">Comunicate PNRR · finanțare europeană</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+        <a href="#" style="color:#1B1D20; font-weight:700; font-size:14px; border:1.5px solid #d7d5d0; padding:11px 16px; border-radius:10px;">Comunicat începere proiect</a>
+        <a href="#" style="color:#1B1D20; font-weight:700; font-size:14px; border:1.5px solid #d7d5d0; padding:11px 16px; border-radius:10px;">Comunicat finalizare proiect</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="contact" style="max-width:1280px; margin:0 auto; padding:0 24px clamp(48px,6vw,88px);">
+    <div style="position:relative; overflow:hidden; background:#D71920; color:#fff; border-radius:24px; padding:clamp(36px,5vw,72px); text-align:center;">
+      <span style="position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%; background:rgba(255,255,255,.09);"></span>
+      <span style="position:absolute; left:-60px; bottom:-100px; width:240px; height:240px; border-radius:50%; background:rgba(0,0,0,.08);"></span>
+      <h2 style="position:relative; font-size:clamp(28px,3.8vw,48px); line-height:1.1; letter-spacing:-.02em; font-weight:800; margin:0 auto; max-width:760px;">Cauți un furnizor flexibil pentru portofoliul tău non-food?</h2>
+      <div style="position:relative; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:28px;">
+        <a href="mailto:online@tehnocolor.ro" style="color:#D71920; background:#fff; font-weight:800; font-size:16px; padding:15px 26px; border-radius:12px;">Solicită o ofertă</a>
+        <a href="tel:0351807072" style="color:#fff; background:rgba(0,0,0,.18); border:1.5px solid rgba(255,255,255,.5); font-weight:800; font-size:16px; padding:15px 26px; border-radius:12px;">Sună-ne: 0351.807.072</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#1B1D20; color:#AEB3B8;">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(44px,5vw,72px) 24px 30px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:34px;">
+      <div style="grid-column:1/-1; max-width:420px;">
+        <div style="display:flex; align-items:center; gap:11px;">
+          <span style="position:relative; width:38px; height:38px; display:grid; place-items:center;"><span style="position:absolute; inset:0; background:#D71920; transform:rotate(-18deg); border-radius:50% 50% 50% 50%/60% 60% 40% 40%;"></span><span style="position:relative; color:#fff; font-weight:800; font-size:18px;">T</span></span>
+          <span style="font-weight:800; font-size:20px; color:#F7F5F1;">Tehnocolor</span>
+        </div>
+        <p style="font-size:14px; line-height:1.6; margin:16px 0 0;">Tehnocolor este o companie românească fondată în 1993, specializată în importul, distribuția și comerțul cu produse non-food.</p>
+        <a href="#" style="display:inline-flex; align-items:center; gap:8px; margin-top:16px; color:#AEB3B8; font-weight:700; font-size:14px;">in · LinkedIn →</a>
+      </div>
+      <div>
+        <div style="color:#F7F5F1; font-weight:800; font-size:14px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px;">Produse</div>
+        <div style="display:flex; flex-direction:column; gap:9px; font-size:14px;">
+          <a href="#produse" style="color:#AEB3B8;">Curățenie și igienă</a>
+          <a href="#produse" style="color:#AEB3B8;">Bucătărie și menaj</a>
+          <a href="#produse" style="color:#AEB3B8;">Îngrijire personală</a>
+          <a href="#produse" style="color:#AEB3B8;">Sezoniere și petrecere</a>
+          <a href="#produse" style="color:#AEB3B8;">Papetărie și birou</a>
+          <a href="#produse" style="color:#AEB3B8;">Auxiliare și diverse</a>
+        </div>
+      </div>
+      <div>
+        <div style="color:#F7F5F1; font-weight:800; font-size:14px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px;">Companie</div>
+        <div style="display:flex; flex-direction:column; gap:9px; font-size:14px;">
+          <a href="#compania" style="color:#AEB3B8;">Despre Tehnocolor</a>
+          <a href="#compania" style="color:#AEB3B8;">Logistică și distribuție</a>
+          <a href="#noutati" style="color:#AEB3B8;">Noutăți</a>
+          <a href="#cariere" style="color:#AEB3B8;">Cariere</a>
+          <a href="#contact" style="color:#AEB3B8;">Contact</a>
+          <a href="#" style="color:#AEB3B8;">Proiecte și finanțări</a>
+        </div>
+      </div>
+      <div>
+        <div style="color:#F7F5F1; font-weight:800; font-size:14px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px;">Mărci & platformă</div>
+        <div style="display:flex; flex-direction:column; gap:9px; font-size:14px;">
+          <a href="https://www.b2b.tehnocolor.ro/" target="_blank" rel="noopener" style="color:#AEB3B8;">Platforma B2B ↗</a>
+          <a href="https://www.catifel.ro/" target="_blank" rel="noopener" style="color:#AEB3B8;">Catifel ↗</a>
+          <a href="https://www.clino-x.ro/" target="_blank" rel="noopener" style="color:#AEB3B8;">Clinox ↗</a>
+          <a href="https://www.lipio.ro/" target="_blank" rel="noopener" style="color:#AEB3B8;">Lipio ↗</a>
+        </div>
+      </div>
+      <div>
+        <div style="color:#F7F5F1; font-weight:800; font-size:14px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px;">Contact</div>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:14px;">
+          <a href="tel:0351807072" style="color:#AEB3B8;">0351.807.072</a>
+          <a href="mailto:online@tehnocolor.ro" style="color:#AEB3B8;">online@tehnocolor.ro</a>
+          <span style="line-height:1.5;">Calea București, nr. 140/9<br>Pielești, Dolj 207450</span>
+          <span style="line-height:1.5;">Str. Parcului, nr. 7A<br>Craiova, Dolj 200216</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #34383D;">
+      <div style="max-width:1280px; margin:0 auto; padding:20px 24px; display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between; font-size:13px;">
+        <span>© 1993–{{ year }} Tehnocolor Band SRL. Toate drepturile rezervate.</span>
+        <span style="display:flex; gap:18px;"><a href="#" style="color:#AEB3B8;">Politica de confidențialitate</a><a href="#" style="color:#AEB3B8;">Politica de cookie-uri</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER -->
+  <sc-if value="{{ cookieOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; left:16px; right:16px; bottom:16px; z-index:70; max-width:520px; margin:0 auto; background:#fff; border:1px solid #E9E9E7; border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,.22); padding:20px;">
+      <div style="font-weight:800; font-size:16px;">Folosim cookie-uri</div>
+      <p style="font-size:14px; line-height:1.5; color:#34383D; margin:8px 0 0;">Utilizăm cookie-uri necesare pentru funcționarea site-ului. Cele opționale, doar cu acordul tău.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+        <button onClick="{{ acceptCookies }}" style="flex:1; min-width:120px; color:#fff; background:#D71920; border:none; font-weight:700; font-size:14px; padding:12px; border-radius:10px; cursor:pointer;">Accept toate</button>
+        <button onClick="{{ acceptCookies }}" style="flex:1; min-width:120px; color:#1B1D20; background:#F7F5F1; border:1.5px solid #d7d5d0; font-weight:700; font-size:14px; padding:12px; border-radius:10px; cursor:pointer;">Doar necesare</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false, cookieOpen: false, width: 1280 };
+
+  componentDidMount() {
+    this._onResize = () => this.setState({ width: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+    this.setState({ width: window.innerWidth });
+    let seen = false;
+    try { seen = localStorage.getItem('tc_cookie') === '1'; } catch (e) {}
+    if (!seen) setTimeout(() => this.setState({ cookieOpen: true }), 900);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._onResize); }
+
+  renderVals() {
+    const isDesktop = this.state.width >= 960;
+    return {
+      year: new Date().getFullYear(),
+      isDesktop,
+      isMobile: !isDesktop,
+      menuOpen: this.state.menuOpen,
+      cookieOpen: this.state.cookieOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      acceptCookies: () => { try { localStorage.setItem('tc_cookie', '1'); } catch (e) {} this.setState({ cookieOpen: false }); },
+      categories: [
+        { title: 'Curățenie și igienă', tag: 'Consumabile', src: 'uploads/941ad07d-a995-4450-89ac-5f74c7773aee.png', img: '', desc: 'Saci menajeri, folie alimentară, lavete microfibră, bureți, mopuri, mănuși, hârtie igienică.' },
+        { title: 'Bucătărie și menaj', tag: 'Menaj', src: '', img: '[ tăvi, boluri, caserole ]', desc: 'Produse din plastic, aluminiu și carton — tăvi, boluri, strecurători, caserole, pahare, capace.' },
+        { title: 'Îngrijire personală', tag: 'Accesorii', src: 'uploads/a8f00c03-503d-495a-a158-5e160809008f.png', img: '', desc: 'Pile, pensete, unghiere, perii, piepteni, elastice și accesorii pentru păr.' },
+        { title: 'Sezoniere și petrecere', tag: 'Evenimente', src: 'uploads/832ce58e-c4c2-4db8-a4cd-e50c7c712605.png', img: '', desc: 'Lumânări aniversare, tunuri de confetti, veselă decorativă, baloane, decorațiuni tematice.' },
+        { title: 'Papetărie și birou', tag: 'Școală & birou', src: 'uploads/026c7efa-2897-4efc-b355-52445cfa1b5c.png', img: '', desc: 'Pixuri, creioane, markere, acuarele, rechizite și materiale creative și administrative.' },
+        { title: 'Auxiliare și diverse', tag: 'Diverse', src: 'uploads/f82149ae-a5aa-489d-8466-d1975bed648a.png', img: '', desc: 'Lumânări religioase, ață și ace, lipici, bandă dublu-adezivă, etichete, accesorii de ambalare.' },
+      ],
+      brands: [
+        { name: 'Catifel', bg: '#f6e9ec', fg: '#D71920', url: 'https://www.catifel.ro/', desc: 'Produse de igienă personală și hârtie pentru casă: hârtie igienică, prosoape de bucătărie, șervețele umede.' },
+        { name: 'Clinox', bg: '#e7edf1', fg: '#34383D', url: 'https://www.clino-x.ro/', desc: 'Produse pentru casă, bucătărie și curățenie — soluții practice pentru uz zilnic.' },
+        { name: 'Lipio', bg: '#1B1D20', fg: '#F7F5F1', url: 'https://www.lipio.ro/', desc: 'Produse adezive care rezistă. „Și nu se mai dezlipește!”' },
+      ],
+      reasons: [
+        { icon: '⚙️', title: 'Flexibilitate operațională', desc: 'Ne adaptăm rapid la cererile pieței și ale partenerilor.' },
+        { icon: '📦', title: 'Portofoliu de produse esențiale', desc: 'Produse cu rulaj rapid, mereu cerute și disponibile.' },
+        { icon: '🏭', title: 'Relații directe cu fabricile', desc: 'Import direct din China și alte piețe internaționale.' },
+        { icon: '🎯', title: 'Achiziții eficiente', desc: 'Procurăm pe baza specificațiilor de produs, fără costuri inutile.' },
+        { icon: '🏢', title: 'Logistică centralizată', desc: 'Depozitare și pregătire a comenzilor într-un flux unitar.' },
+        { icon: '🚚', title: 'Flotă proprie + parteneri', desc: 'Livrare promptă, cu vehicule proprii și transport național.' },
+      ],
+      steps: [
+        { n: 1, title: 'Comandă', desc: 'Preluăm și confirmăm comanda din platformă sau prin echipa de vânzări.' },
+        { n: 2, title: 'Pregătire', desc: 'Pregătim marfa în depozitul central, pe baza specificațiilor.' },
+        { n: 3, title: 'Paletizare', desc: 'Organizăm și paletizăm pentru transport sigur și eficient.' },
+        { n: 4, title: 'Livrare', desc: 'Livrăm cu flota proprie și partenerii naționali de transport.' },
+      ],
+      segments: [
+        { icon: '🏬', name: 'Retail' },
+        { icon: '🚛', name: 'Distribuitori regionali' },
+        { icon: '🧼', name: 'Cleaning & igienă' },
+        { icon: '🖊️', name: 'Office supply' },
+        { icon: '🍽️', name: 'HoReCa & alimentar' },
+        { icon: '💊', name: 'Farmacii & saloane' },
+      ],
+      timeline: [
+        { year: '1993', text: 'Fondată la Craiova, ca afacere românească de familie de comerț non-food.' },
+        { year: '2000s', text: 'Dezvoltarea distribuției de mărci consacrate și extinderea portofoliului de import.' },
+        { year: '2010s', text: 'Creșterea bazei de clienți la nivel național, în principalele orașe.' },
+        { year: '2020s', text: 'Dezvoltarea mărcilor proprii — Catifel, Clinox, Lipio și altele.' },
+        { year: 'Azi', text: 'Capacitate solidă de logistică și distribuție, de la comandă la livrare.' },
+      ],
+      news: [
+        { title: 'Tehnocolor, în paginile Progresiv', date: '2025', read: '5 min', src: 'uploads/ba43d90b-ae52-471e-a638-cb45f6172883.png', img: '', excerpt: 'Despre calitate bună la prețuri corecte, eficiență operațională și relații directe cu fabricile.', url: 'https://lnkd.in/dRVDu9Z4' },
+        { title: 'Depozit central și flexibilitate în business', date: '2025', read: '4 min', src: 'uploads/48717c18-c63b-496c-9c42-54ea058fd7c9.png', img: '', excerpt: 'Cum susține depozitul central rulajul rapid al mărfurilor esențiale și disponibilitatea constantă.', url: 'https://lnkd.in/d39uSbmB' },
+        { title: 'Mărcile proprii Catifel și Clinox', date: '2025', read: '3 min', src: 'uploads/afcb8676-a133-486d-814c-da16bc540661.png', img: '', excerpt: 'Poziționarea mărcilor proprii în portofoliul de igienă, curățenie și produse pentru casă.', url: '#noutati' },
+      ],
+      jobs: [
+        { title: 'Șofer distribuție non-food', loc: 'Pielești', type: 'Full-time' },
+        { title: 'Field Sales / Agent vânzări', loc: 'Pielești', type: 'Full-time' },
+        { title: 'Manipulant marfă', loc: 'Pielești', type: 'Full-time' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
